@@ -96,3 +96,8 @@ BEGIN
     RETURN ROUND(weight_kg / (height_m * height_m), 2);
 END;
 $$;
+
+-- дополнительные улучшения
+ALTER TABLE trainer_schedule ALTER COLUMN day_of_week SET NOT NULL;
+CREATE INDEX idx_visits_visit_datetime ON visits(visit_datetime);
+ALTER TABLE payments ALTER COLUMN payment_date SET DEFAULT CURRENT_DATE;
